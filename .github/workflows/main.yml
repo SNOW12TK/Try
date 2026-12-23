@@ -1,0 +1,25 @@
+name: Unzip SNOWDRAW
+
+on:
+  workflow_dispatch: # Lets you run this manually with a tap
+
+permissions:
+  contents: write # Allows the workflow to save the unzipped files back to your repo
+
+jobs:
+  unzip-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip SNOWDRAW.zip
+        run: unzip -qo SNOWDRAW.zip -d ./SNOWDRAW
+
+      - name: Save extracted files to repository
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+          git add .
+          git commit -m "Extract SNOWDRAW.zip" || exit 0
+          git push
